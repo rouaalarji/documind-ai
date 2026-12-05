@@ -1,9 +1,9 @@
-from alembic import context
 from sqlalchemy import engine_from_config, pool
 
+from alembic import context
+from app import models  # noqa: F401  (enregistre les modèles)
 from app.core.config import get_settings
 from app.core.database import Base
-from app import models  # noqa: F401  (enregistre les modèles)
 
 config = context.config
 config.set_main_option("sqlalchemy.url", get_settings().database_url)
