@@ -23,10 +23,13 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      chroma:
+        condition: service_started
     ports:
       - "8000:8000"
     volumes:
       - uploads:/app/storage
+      - embed_cache:/home/appuser/.cache/fastembed
 
   frontend:
     build:
@@ -42,3 +45,4 @@ volumes:
   pg_data:
   chroma_data:
   uploads:
+  embed_cache:
