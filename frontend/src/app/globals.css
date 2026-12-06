@@ -3,22 +3,22 @@
 @tailwind utilities;
 
 :root {
-  --paper: 244 246 248;
+  --paper: 246 247 249;
   --panel: 255 255 255;
-  --ink: 20 32 46;
-  --muted: 91 107 123;
-  --line: 216 223 230;
-  --accent: 14 124 134;
+  --ink: 17 24 39;
+  --muted: 94 105 120;
+  --line: 218 223 230;
+  --accent: 30 84 132;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: 13 19 26;
-    --panel: 21 29 39;
-    --ink: 232 237 242;
-    --muted: 140 156 172;
-    --line: 41 53 66;
-    --accent: 74 196 207;
+    --paper: 14 18 24;
+    --panel: 20 26 34;
+    --ink: 229 233 239;
+    --muted: 139 150 165;
+    --line: 40 49 61;
+    --accent: 111 165 214;
   }
 }
 

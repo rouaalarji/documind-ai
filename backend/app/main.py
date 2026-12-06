@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import get_settings
-from app.routers import auth, conversations, documents, health, search, users
+from app.routers import auth, conversations, documents, files, health, search, users
 from app.services import embeddings
 
 logging.basicConfig(
@@ -33,7 +33,7 @@ async def lifespan(_: FastAPI):
     yield
 
 
-app = FastAPI(title="DocuMind AI", version="0.3.0", lifespan=lifespan)
+app = FastAPI(title="DocuMind AI", version="0.4.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -47,5 +47,6 @@ app.include_router(health.router)
 app.include_router(auth.router)
 app.include_router(users.router)
 app.include_router(documents.router)
+app.include_router(files.router)
 app.include_router(search.router)
 app.include_router(conversations.router)

@@ -2,10 +2,12 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import Shell from "@/components/Shell";
 import { useAuth } from "@/context/AuthProvider";
+import { ChatProvider } from "@/context/ChatProvider";
 
 export default function ProtectedLayout({ children }: { children: React.ReactNode }) {
-  const { user, loading, signOut } = useAuth();
+  const { user, loading } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
@@ -17,23 +19,8 @@ export default function ProtectedLayout({ children }: { children: React.ReactNod
   }
 
   return (
-    <div className="min-h-screen">
-      <header className="flex items-center justify-between border-b border-line bg-panel px-6 py-3">
-        <span className="font-semibold tracking-tight">DocuMind AI</span>
-        <div className="flex items-center gap-4 text-sm">
-          <span className="text-muted">{user.email}</span>
-          <button
-            onClick={async () => {
-              await signOut();
-              router.replace("/login");
-            }}
-            className="rounded-md border border-line px-3 py-1.5 font-medium"
-          >
-            Se déconnecter
-          </button>
-        </div>
-      </header>
-      {children}
-    </div>
+    <ChatProvider>
+      <Shell>{children}</Shell>
+    </ChatProvider>
   );
 }

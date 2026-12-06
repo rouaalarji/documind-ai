@@ -13,7 +13,10 @@ const config: Config = {
         line: "rgb(var(--line) / <alpha-value>)",
         accent: "rgb(var(--accent) / <alpha-value>)",
       },
-      fontFamily: { sans: ["var(--font-plex)", "system-ui", "sans-serif"] },
+      fontFamily: {
+        sans: ["var(--font-plex)", "system-ui", "sans-serif"],
+        mono: ["var(--font-plex-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
+      },
     },
   },
   plugins: [],
