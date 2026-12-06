@@ -70,3 +70,10 @@ def test_rewrite_falls_back_on_error_or_garbage():
 def test_make_title_truncates():
     assert rag.make_title("  Bonjour   le monde ") == "Bonjour le monde"
     assert len(rag.make_title("x" * 200)) == 60
+
+
+def test_full_width_brackets_are_normalized_and_parsed():
+    answer = "La SNC【1】 et la SCS【2】, puis la SARL【4】."
+    assert rag.normalize_citations(answer) == "La SNC[1] et la SCS[2], puis la SARL[4]."
+    sources = rag.extract_sources(answer, [hit(1), hit(2), hit(3), hit(4)])
+    assert [s["index"] for s in sources] == [1, 2, 4]

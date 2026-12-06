@@ -131,3 +131,14 @@ def test_llm_failure_returns_clean_error(client, llm):
 
     events = parse_sse(ask(client, headers, conv_id, stream=True).text)
     assert events[-1][0] == "error"
+
+
+def test_full_width_citations_are_normalized_in_final_message(client, llm):
+    headers = auth(client)
+    upload(client, headers, make_pdf([LONG]))
+    conv_id = new_conversation(client, headers)
+    llm.answer = "Douze mois【1】."
+
+    body = ask(client, headers, conv_id).json()
+    assert body["content"] == "Douze mois[1]."
+    assert [s["index"] for s in body["sources"]] == [1]

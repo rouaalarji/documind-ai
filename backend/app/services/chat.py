@@ -76,7 +76,7 @@ def answer_events(conversation_id: uuid.UUID, user_id: uuid.UUID, question: str)
                 for piece in llm.stream(rag.build_messages(standalone, hits), temperature=0.1):
                     parts.append(piece)
                     yield "token", {"text": piece}
-                answer = "".join(parts).strip()
+                answer = rag.normalize_citations("".join(parts).strip())
         except LLMError as exc:
             logger.warning("LLM error: %s", exc)
             yield "error", {"message": friendly_llm_error(exc)}
