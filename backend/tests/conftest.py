@@ -7,6 +7,7 @@ from sqlalchemy.pool import StaticPool
 from app.core import database
 from app.core.config import get_settings
 from app.core.database import Base, get_db
+from app.llm import client as llm_client
 from app.main import app
 from app.services import embeddings, vector_store
 from app.services.vector_store import SearchHit
@@ -59,6 +60,33 @@ class FakeStore:
             SearchHit(r["document_id"], r["filename"], r["page"], r["chunk_index"], r["text"], 1.0)
             for r in rows[:k]
         ]
+
+
+class FakeLLM:
+    """Remplace Groq : réponse fixe en plusieurs morceaux, et trace de tous les appels."""
+
+    def __init__(self):
+        self.calls: list[tuple[str, list[dict]]] = []
+        self.answer = "Le contrat dure 12 mois [1]."
+        self.error: Exception | None = None
+
+    def stream(self, messages, temperature=0.1):
+        self.calls.append(("stream", messages))
+        if self.error:
+            raise self.error
+        for word in self.answer.split(" "):
+            yield word + " "
+
+    def chat(self, messages, temperature=0.1):
+        self.calls.append(("chat", messages))
+        return "Quelle est la durée du contrat de maintenance ?"
+
+
+@pytest.fixture
+def llm(monkeypatch):
+    fake = FakeLLM()
+    monkeypatch.setattr(llm_client, "get_llm", lambda: fake)
+    return fake
 
 
 @pytest.fixture

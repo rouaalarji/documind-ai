@@ -39,6 +39,11 @@ class Settings(BaseSettings):
     chunk_overlap_words: int = 15
     min_extracted_chars: int = 50
 
+    # RAG
+    rag_top_k: int = 8
+    rag_history_messages: int = 6
+    min_relevance_score: float = 0.2
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
