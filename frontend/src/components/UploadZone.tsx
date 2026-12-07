@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { IconUpload } from "@/components/Icons";
 import { uploadDocument, type DocumentItem } from "@/lib/documents";
 
 const MAX_MB = 20;
@@ -36,15 +37,9 @@ export default function UploadZone({ onUploaded }: { onUploaded: (doc: DocumentI
     if (inputRef.current) inputRef.current.value = "";
   }
 
-  const open = () => inputRef.current?.click();
-
   return (
     <div>
       <div
-        role="button"
-        tabIndex={0}
-        onClick={open}
-        onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && open()}
         onDragOver={(e) => {
           e.preventDefault();
           setDragging(true);
@@ -55,14 +50,22 @@ export default function UploadZone({ onUploaded }: { onUploaded: (doc: DocumentI
           setDragging(false);
           handleFiles(e.dataTransfer.files);
         }}
-        className={`cursor-pointer rounded-lg border border-dashed px-6 py-10 text-center ${
-          dragging ? "border-accent bg-accent/10" : "border-line bg-panel"
+        className={`rounded-3xl border-2 border-dashed px-6 py-10 text-center transition ${
+          dragging
+            ? "border-accent bg-accent/10 shadow-lift"
+            : "border-slate-300 bg-white/70 hover:border-accent/60 hover:bg-white"
         }`}
       >
-        <p className="font-medium">Déposez vos PDF ici</p>
-        <p className="mt-1 text-sm text-muted">
-          ou cliquez pour parcourir · {MAX_MB} Mo maximum par fichier
+        <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-[#4F7CFF] to-[#14B8D4] text-white shadow-glow">
+          <IconUpload size={26} />
+        </span>
+        <p className="mt-4 text-lg font-extrabold">Glissez vos PDF ici</p>
+        <p className="mt-1 text-sm text-slate-500">
+          ou choisissez-les depuis votre ordinateur · {MAX_MB} Mo maximum par fichier
         </p>
+        <button type="button" onClick={() => inputRef.current?.click()} className="btn-primary mt-5">
+          Parcourir les fichiers
+        </button>
         <input
           ref={inputRef}
           type="file"
@@ -74,19 +77,25 @@ export default function UploadZone({ onUploaded }: { onUploaded: (doc: DocumentI
       </div>
 
       {current && (
-        <div className="mt-4" aria-live="polite">
-          <div className="flex justify-between text-sm">
+        <div className="card mt-4 px-5 py-4" aria-live="polite">
+          <div className="flex justify-between text-sm font-semibold">
             <span className="truncate pr-4">{current.name}</span>
-            <span className="text-muted">{current.progress} %</span>
+            <span className="font-mono text-slate-500">{current.progress} %</span>
           </div>
-          <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-line">
-            <div className="h-full bg-accent" style={{ width: `${current.progress}%` }} />
+          <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-slate-100">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-[#3F6FFF] to-[#14B8D4] transition-[width]"
+              style={{ width: `${current.progress}%` }}
+            />
           </div>
         </div>
       )}
 
       {error && (
-        <p role="alert" className="mt-3 text-sm text-red-600 dark:text-red-400">
+        <p
+          role="alert"
+          className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700"
+        >
           {error}
         </p>
       )}

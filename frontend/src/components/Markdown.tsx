@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
+import { solid } from "@/lib/docs";
 
 interface Props {
   text: string;
-  /** Numéros de sources existantes : seuls ces [n] deviennent cliquables. */
-  citeable?: number[];
+  /** Teinte (1 à 8) de chaque source existante : seuls ces [n] deviennent cliquables. */
+  colors?: Record<number, number>;
   onCite?: (index: number) => void;
 }
 
@@ -47,7 +48,7 @@ function renderInline(text: string, props: Props, keyBase: string): ReactNode[] 
     }
     if (part.length > 2 && part.startsWith("`") && part.endsWith("`")) {
       return (
-        <code key={key} className="rounded bg-line/60 px-1 py-0.5 font-mono text-[0.85em]">
+        <code key={key} className="rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[0.85em] text-slate-800">
           {part.slice(1, -1)}
         </code>
       );
@@ -55,13 +56,15 @@ function renderInline(text: string, props: Props, keyBase: string): ReactNode[] 
     const cite = /^\[(\d+)\]$/.exec(part);
     if (cite) {
       const n = Number(cite[1]);
-      if (props.onCite && props.citeable?.includes(n)) {
+      const color = props.colors?.[n];
+      if (props.onCite && color !== undefined) {
         return (
           <button
             key={key}
             type="button"
             onClick={() => props.onCite?.(n)}
-            className="mx-0.5 font-mono text-[0.8em] font-medium text-accent hover:underline"
+            className="mx-0.5 rounded-md px-1.5 py-0.5 align-[0.1em] font-mono text-[11px] font-bold text-white transition hover:brightness-110"
+            style={{ backgroundColor: solid(color) }}
             aria-label={`Ouvrir la source ${n}`}
           >
             [{n}]
@@ -99,7 +102,7 @@ export default function Markdown(props: Props) {
       out.push(
         <pre
           key={key}
-          className="mt-3 overflow-x-auto rounded border border-line bg-paper p-3 font-mono text-xs leading-5"
+          className="mt-3 overflow-x-auto rounded-xl bg-slate-900 p-4 font-mono text-xs leading-6 text-slate-100"
         >
           <code>{code.join("\n")}</code>
         </pre>,
@@ -110,7 +113,7 @@ export default function Markdown(props: Props) {
     const heading = HEADING.exec(line);
     if (heading) {
       out.push(
-        <h4 key={key} className="mt-5 text-sm font-semibold first:mt-0">
+        <h4 key={key} className="mt-5 text-[15px] font-bold first:mt-0">
           {renderInline(heading[2], props, key)}
         </h4>,
       );
@@ -130,12 +133,12 @@ export default function Markdown(props: Props) {
       i += 2;
       while (i < lines.length && isRow(lines[i])) rows.push(splitRow(lines[i++]));
       out.push(
-        <div key={key} className="mt-3 overflow-x-auto first:mt-0">
+        <div key={key} className="mt-3 overflow-x-auto rounded-xl border border-slate-200 first:mt-0">
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr>
                 {header.map((cell, j) => (
-                  <th key={j} className="border-b border-line px-3 py-2 text-left font-medium">
+                  <th key={j} className="bg-slate-50 px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
                     {renderInline(cell, props, `${key}h${j}`)}
                   </th>
                 ))}
@@ -145,7 +148,7 @@ export default function Markdown(props: Props) {
               {rows.map((row, r) => (
                 <tr key={r}>
                   {row.map((cell, j) => (
-                    <td key={j} className="border-b border-line/60 px-3 py-2 align-top">
+                    <td key={j} className="border-t border-slate-100 px-3 py-2 align-top">
                       {renderInline(cell, props, `${key}r${r}c${j}`)}
                     </td>
                   ))}
@@ -197,5 +200,5 @@ export default function Markdown(props: Props) {
     );
   }
 
-  return <div className="text-[15px] leading-7">{out}</div>;
+  return <div className="text-[15px] leading-[1.75] text-slate-800">{out}</div>;
 }

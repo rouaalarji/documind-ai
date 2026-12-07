@@ -3,30 +3,87 @@
 @tailwind utilities;
 
 :root {
-  --paper: 246 247 249;
+  color-scheme: light;
+  --paper: 238 242 248;
   --panel: 255 255 255;
-  --ink: 17 24 39;
-  --muted: 94 105 120;
-  --line: 218 223 230;
-  --accent: 30 84 132;
-}
+  --ink: 15 23 42;
+  --muted: 91 107 132;
+  --line: 221 228 239;
+  --accent: 37 99 235;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: 14 18 24;
-    --panel: 20 26 34;
-    --ink: 229 233 239;
-    --muted: 139 150 165;
-    --line: 40 49 61;
-    --accent: 111 165 214;
-  }
+  /* Une couleur par document, reprise partout (pastilles, citations, filtres) */
+  --d1: 37 99 235;
+  --d2: 234 88 12;
+  --d3: 5 150 105;
+  --d4: 124 58 237;
+  --d5: 194 120 3;
+  --d6: 8 145 178;
+  --d7: 219 39 119;
+  --d8: 71 85 105;
 }
 
 body {
-  @apply bg-paper text-ink antialiased;
+  @apply text-ink antialiased;
+  background-color: rgb(var(--paper));
+  background-image:
+    radial-gradient(900px 520px at 88% -8%, rgb(37 99 235 / 0.13), transparent 62%),
+    radial-gradient(760px 460px at -6% 108%, rgb(8 145 178 / 0.12), transparent 62%);
+  background-attachment: fixed;
 }
 
 :focus-visible {
   outline: 2px solid rgb(var(--accent));
   outline-offset: 2px;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-soft;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-sm {
+    @apply gap-1.5 rounded-lg px-3 py-1.5 text-[13px];
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-b from-[#3F6FFF] to-[#2152E6] text-white shadow-glow hover:from-[#5280FF] hover:to-[#2A5CF2];
+  }
+  .btn-secondary {
+    @apply btn border border-slate-300 bg-white text-slate-800 shadow-sm hover:border-slate-400 hover:bg-slate-50;
+  }
+  .btn-danger {
+    @apply btn border border-red-200 bg-white text-red-600 shadow-sm hover:bg-red-50;
+  }
+  .btn-ghost {
+    @apply btn text-slate-600 hover:bg-slate-100;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm shadow-sm placeholder:text-slate-400 focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15;
+  }
+}
+
+/* Curseur pendant l'écriture de la réponse */
+@keyframes blink {
+  50% { opacity: 0; }
+}
+.caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.2em;
+  border-radius: 2px;
+  background: rgb(var(--accent));
+  animation: blink 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret,
+  .animate-pulse,
+  .animate-spin {
+    animation: none;
+  }
 }
